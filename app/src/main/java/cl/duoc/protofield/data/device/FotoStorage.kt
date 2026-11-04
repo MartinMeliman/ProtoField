@@ -12,7 +12,6 @@ import java.util.Locale
 
 /**
  * RECURSO NATIVO 2: CÁMARA (la parte de los archivos).
- * Mismo enfoque del Ejemplo 8 del profe (crear archivo + Uri con FileProvider):
  *  1) Se crea un archivo vacío donde la cámara va a guardar la foto.
  *  2) Se obtiene una Uri segura con FileProvider para pasársela a la cámara.
  *
