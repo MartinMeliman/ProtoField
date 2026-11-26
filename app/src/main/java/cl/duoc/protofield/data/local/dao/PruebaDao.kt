@@ -1,6 +1,7 @@
 package cl.duoc.protofield.data.local.dao
 
 import androidx.room.Dao
+import androidx.room.Delete
 import androidx.room.Insert
 import androidx.room.Query
 import androidx.room.Update
@@ -47,4 +48,8 @@ interface PruebaDao {
     /** Corregir una medición mal ingresada (solo mientras la visita no esté cerrada). */
     @Update
     suspend fun actualizar(prueba: PruebaEntity)
+
+    /** Eliminar una prueba ingresada por error (solo mientras la visita no esté cerrada). */
+    @Delete
+    suspend fun eliminar(prueba: PruebaEntity)
 }

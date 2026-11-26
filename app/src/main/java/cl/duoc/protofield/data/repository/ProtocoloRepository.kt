@@ -153,6 +153,13 @@ class ProtocoloRepository(private val db: AppDatabase) {
         return true
     }
 
+    /** Elimina una prueba ingresada por error. Misma regla que corregir: solo con la visita abierta. */
+    suspend fun eliminarPrueba(prueba: PruebaEntity): Boolean {
+        if (!sePuedeCorregir(prueba)) return false
+        pruebaDao.eliminar(prueba)
+        return true
+    }
+
     // ---------------- Catálogo de pruebas ----------------
     fun observarCatalogo(): Flow<List<TipoPruebaEntity>> = tipoPruebaDao.observarTodos()
     suspend fun pruebasActivasPara(tipoEquipo: String): List<TipoPruebaEntity> = tipoPruebaDao.activasPara(tipoEquipo)

@@ -26,6 +26,7 @@ data class PruebaUiState(
     val valorAnterior: Double? = null,
     val aprobadaPreview: Boolean? = null,  // veredicto en vivo mientras escribe
     val variacion: Double? = null,         // % de cambio respecto a la anterior
+    val enviando: Boolean = false,         // true mientras guarda y manda al backend (desactiva los botones)
 
     val errores: PruebaErrores = PruebaErrores()
 ) {

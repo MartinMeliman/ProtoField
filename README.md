@@ -9,7 +9,7 @@ App Android para **Induztek Ingeniería SpA** (caso DSY1105): digitaliza el prot
 - Integrante A: Martín Meliman
 - Integrante B: Ignacio Lapierre
 
-## Funcionalidades (14 pantallas)
+## Funcionalidades (15 pantallas)
 
 | N° | Pantalla | Rol |
 | --- | --- | --- |
@@ -18,7 +18,7 @@ App Android para **Induztek Ingeniería SpA** (caso DSY1105): digitaliza el prot
 | 3 | Escanear la etiqueta QR del equipo | Ambos |
 | 4 | Visita y protocolo, con condiciones (temperatura, humedad, instrumentos) y botón "Siguiente" | Técnico |
 | 5 | Detalle del equipo: historial comparado, tendencia predictiva, estados y etiqueta QR | Ambos |
-| 6 | Nueva prueba con veredicto en vivo según el catálogo; corregir una prueba mientras la visita no esté cerrada | Técnico |
+| 6 | Nueva prueba con veredicto en vivo según el catálogo; corregir o eliminar una prueba mientras la visita no esté cerrada | Técnico |
 | 7 | Registrar o editar equipo con **GPS** y **foto de la placa (cámara)** | Ambos |
 | 8 | Cerrar protocolo con firma del cliente en pantalla | Técnico |
 | 9 | Protocolo para el cliente | Ambos |
@@ -27,6 +27,7 @@ App Android para **Induztek Ingeniería SpA** (caso DSY1105): digitaliza el prot
 | 12 | Cambiar estado del equipo con motivo | Supervisor |
 | 13 | Catálogo de pruebas por tipo de equipo | Supervisor |
 | 14 | Nueva o editar prueba del catálogo | Supervisor |
+| 15 | Historial en servidor (pruebas guardadas en el backend, vía Retrofit) | Ambos |
 
 **Requisitos de la pauta:**
 
@@ -35,7 +36,8 @@ App Android para **Induztek Ingeniería SpA** (caso DSY1105): digitaliza el prot
 - Persistencia local con **Room** (9 tablas con relaciones) y sesión con **DataStore**.
 - Recursos nativos: **GPS** (FusedLocationProvider) y **cámara** (TakePicture + FileProvider). Además, escáner QR (Google Code Scanner).
 - Animaciones: sacudón de errores, veredicto en vivo, transiciones entre pantallas, barra de avance, escáner y listas animadas.
-- Pruebas unitarias de las reglas de negocio (`app/src/test/.../ReglasTest.kt`).
+- Pruebas unitarias de las reglas de negocio (`app/src/test/.../ReglasTest.kt`) y de la conversión a DTO (`PruebaDtoTest.kt`).
+- Consumo de API REST con **Retrofit** hacia un backend **Spring Boot** con CRUD del historial de pruebas.
 
 ## Requisitos cubiertos
 
@@ -76,14 +78,20 @@ App Android para **Induztek Ingeniería SpA** (caso DSY1105): digitaliza el prot
    - Técnico: **12.345.678-5**
    - Supervisora: **15.432.876-9**
    - Contraseña: cualquiera de 6 o más caracteres
-5. Pruebas unitarias: clic derecho en `ReglasTest` → **Run**.
+5. Pruebas unitarias: clic derecho en `ReglasTest` o `PruebaDtoTest` → **Run**.
 
 Para el GPS en el emulador: *Extended controls → Location → Set location*.
 
+## Backend y Retrofit
+
+El historial de pruebas también se guarda en un backend Spring Boot con MySQL, en la carpeta [`protofield-backend`](protofield-backend/README.md). Hay que levantarlo antes de abrir la app.
+
+- La app guarda cada prueba en Room y después la manda al backend con Retrofit: **POST** al crearla, **PUT** al corregirla y **DELETE** al eliminarla.
+- La pantalla **Historial en servidor** (menú de la cuenta, arriba a la derecha) lista lo que tiene el backend con **GET**.
+- Si el backend no responde, la prueba igual queda en el teléfono y la app avisa.
+- Código: `data/remote/` (`RetrofitClient`, `PruebaApiService`, `PruebaDto`, `PruebaRemoteRepository`).
+- En el emulador la dirección es `http://10.0.2.2:8080/`. En un celular real hay que poner la IPv4 del computador en `RetrofitClient.BASE_URL`.
+
 ## Tecnologías
 
-Kotlin 2.0.21 · Jetpack Compose · Material 3 · Navigation Compose 2.9.5 · Room 2.6.1 (KSP) · DataStore 1.1.1 · Coil 2.7.0 · Play Services Location 21.3.0 · Play Services Code Scanner 16.1.0 · ZXing 3.5.3
-
-## Próxima etapa (EFT)
-
-Backend con Spring Boot y API REST, sincronización con Retrofit, PDF del protocolo para compartir.
+Kotlin 2.0.21 · Jetpack Compose · Material 3 · Navigation Compose 2.9.5 · Room 2.6.1 (KSP) · DataStore 1.1.1 · Coil 2.7.0 · Play Services Location 21.3.0 · Play Services Code Scanner 16.1.0 · ZXing 3.5.3 · Retrofit 2.11.0 · Gson · OkHttp 4.12.0 · Spring Boot · MySQL

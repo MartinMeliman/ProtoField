@@ -6,6 +6,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ExitToApp
 import androidx.compose.material.icons.filled.AccountCircle
 import androidx.compose.material.icons.filled.Category
+import androidx.compose.material.icons.filled.Cloud
 import androidx.compose.material.icons.filled.ElectricalServices
 import androidx.compose.material.icons.filled.Event
 import androidx.compose.material3.DropdownMenu
@@ -80,6 +81,15 @@ fun MenuCuenta(navController: NavController, viewModel: CuentaViewModel = viewMo
             Text(Roles.nombre(sesion?.rol.orEmpty()), style = MaterialTheme.typography.bodySmall)
         }
         HorizontalDivider()
+        // Retrofit: pantalla que lista lo que hay en el backend
+        DropdownMenuItem(
+            text = { Text("Historial en servidor") },
+            leadingIcon = { Icon(Icons.Filled.Cloud, contentDescription = null) },
+            onClick = {
+                abierto = false
+                navController.navigate(Rutas.HISTORIAL_SERVIDOR)
+            }
+        )
         DropdownMenuItem(
             text = { Text("Cerrar sesión") },
             leadingIcon = { Icon(Icons.AutoMirrored.Filled.ExitToApp, contentDescription = null) },

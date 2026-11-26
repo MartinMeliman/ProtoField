@@ -20,6 +20,7 @@ import cl.duoc.protofield.ui.screen.DetalleEquipoScreen
 import cl.duoc.protofield.ui.screen.EquipoFormScreen
 import cl.duoc.protofield.ui.screen.EquiposScreen
 import cl.duoc.protofield.ui.screen.EscanerScreen
+import cl.duoc.protofield.ui.screen.HistorialServidorScreen
 import cl.duoc.protofield.ui.screen.InformeScreen
 import cl.duoc.protofield.ui.screen.LoginScreen
 import cl.duoc.protofield.ui.screen.NuevaVisitaScreen
@@ -97,5 +98,7 @@ fun AppNavigation(navController: NavHostController = rememberNavController()) {
         composable(Rutas.TIPO_PRUEBA, arguments = listOf(largo("id"), texto("tipoEquipo"))) { e -> // 14
             TipoPruebaFormScreen(navController, id = e.long("id"), tipoEquipo = e.string("tipoEquipo"))
         }
+
+        composable(Rutas.HISTORIAL_SERVIDOR) { HistorialServidorScreen(navController) }           // 15
     }
 }

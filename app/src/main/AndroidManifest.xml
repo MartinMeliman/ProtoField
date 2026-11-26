@@ -12,7 +12,12 @@
     <!-- La app se puede instalar en dispositivos sin cámara (el botón simplemente no se usa) -->
     <uses-feature android:name="android.hardware.camera" android:required="false" />
 
+    <!-- Retrofit: permiso para hacer peticiones HTTP al backend -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- usesCleartextTraffic: el backend local usa http (sin s), y Android lo bloquea si no se permite -->
     <application
+        android:usesCleartextTraffic="true"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"

@@ -23,6 +23,7 @@ object Rutas {
     const val CAMBIAR_ESTADO = "cambiar_estado/{equipoId}"                      // 12
     const val CATALOGO = "catalogo"                                             // 13
     const val TIPO_PRUEBA = "tipo_prueba?id={id}&tipoEquipo={tipoEquipo}"       // 14
+    const val HISTORIAL_SERVIDOR = "historial_servidor"                         // 15 (Retrofit: GET api/pruebas)
 
     // Funciones para armar la ruta con los valores reales. -1 = "no viene".
     fun escaner(visitaId: Long = -1) = "escaner?visitaId=$visitaId"

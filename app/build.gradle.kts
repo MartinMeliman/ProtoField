@@ -85,4 +85,11 @@ dependencies {
 
     // ZXing: genera la imagen de la etiqueta QR de cada equipo
     implementation("com.google.zxing:core:3.5.3")
+
+    // Retrofit: conecta la app con el backend Spring Boot (historial de pruebas)
+    implementation("com.squareup.retrofit2:retrofit:2.11.0")
+    // Gson: convierte el JSON en data class y la data class en JSON
+    implementation("com.squareup.retrofit2:converter-gson:2.11.0")
+    // Muestra en el Logcat cada petición y respuesta HTTP
+    implementation("com.squareup.okhttp3:logging-interceptor:4.12.0")
 }

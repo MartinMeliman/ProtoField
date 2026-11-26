@@ -26,7 +26,10 @@ import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.Tag
 import androidx.compose.material.icons.filled.Thermostat
 import androidx.compose.material.icons.filled.Warning
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -34,16 +37,21 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -72,6 +80,8 @@ fun PruebaFormScreen(
     val estado by viewModel.estado.collectAsState()
     val tipo = estado.seleccionada
     val unidad = tipo?.unidad.orEmpty()
+    // Muestra el diálogo "¿Eliminar esta prueba?"
+    var confirmarEliminar by remember { mutableStateOf(false) }
 
     Scaffold(
         topBar = {
@@ -217,9 +227,48 @@ fun PruebaFormScreen(
                         })
                     }
                 },
+                enabled = !estado.enviando,   // mientras se envía al servidor no se puede apretar dos veces
                 modifier = Modifier.fillMaxWidth()
-            ) { Text(if (estado.esCorreccion) "Guardar corrección" else "Guardar prueba") }
+            ) {
+                Text(
+                    when {
+                        estado.enviando -> "Enviando al servidor…"
+                        estado.esCorreccion -> "Guardar corrección"
+                        else -> "Guardar prueba"
+                    }
+                )
+            }
+
+            // Eliminar: solo aparece al corregir (o sea, con la visita todavía abierta)
+            if (estado.esCorreccion) {
+                OutlinedButton(
+                    onClick = { confirmarEliminar = true },
+                    enabled = !estado.enviando,
+                    colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Icon(Icons.Filled.Delete, contentDescription = null)
+                    Text(" Eliminar prueba")
+                }
+            }
         }
+    }
+
+    if (confirmarEliminar) {
+        AlertDialog(
+            onDismissRequest = { confirmarEliminar = false },
+            title = { Text("¿Eliminar esta prueba?") },
+            text = { Text("Se borra del teléfono y del servidor. Esto no se puede deshacer.") },
+            confirmButton = {
+                TextButton(onClick = {
+                    confirmarEliminar = false
+                    viewModel.eliminar(onEliminada = { navController.popBackStack() })
+                }) { Text("Eliminar", color = MaterialTheme.colorScheme.error) }
+            },
+            dismissButton = {
+                TextButton(onClick = { confirmarEliminar = false }) { Text("Cancelar") }
+            }
+        )
     }
 }
 
