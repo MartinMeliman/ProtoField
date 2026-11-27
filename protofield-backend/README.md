@@ -6,9 +6,9 @@ Capas: `controller` → `service` → `repository` → MySQL.
 ## Cómo levantarlo
 
 1. **MySQL:** abrir Laragon y apretar *Start All*. Se usa el usuario `root` sin contraseña. La base `protofield` y la tabla `pruebas` se crean solas.
-2. **Proyecto:** generar el esqueleto en [Spring Initializr](https://start.spring.io/#!type=maven-project&language=java&packaging=jar&jvmVersion=21&groupId=cl.duoc&artifactId=protofield-backend&name=protofield-backend&packageName=cl.duoc.protofield.backend&dependencies=web,data-jpa,mysql,validation) con esa configuración: Maven, Java 21, paquete `cl.duoc.protofield.backend` y las dependencias Spring Web, Spring Data JPA, MySQL Driver y Validation. Descargar el zip y descomprimirlo.
-3. Copiar encima la carpeta `src` de este repositorio, reemplazando los archivos que pregunte.
-4. Abrir la carpeta en VS Code (o IntelliJ) y ejecutar `ProtofieldBackendApplication`, o en una terminal `./mvnw spring-boot:run` (en Windows, `mvnw spring-boot:run`).
+2. **Abrirlo:** en IntelliJ IDEA, *File → Open* y elegir la carpeta `protofield-backend` (la que tiene el `pom.xml`). IntelliJ lo reconoce como proyecto Maven y descarga las librerías solo. Si pide un JDK, elegir o descargar Java 21.
+3. Abrir `ProtofieldBackendApplication.java` y apretar ▶ junto al `main`.
+4. (Alternativa sin IntelliJ: con Maven instalado, `mvn spring-boot:run` dentro de la carpeta.)
 5. Cuando la consola diga `Tomcat started on port 8080`, abrir <http://localhost:8080/api/pruebas> en el navegador. Debe responder `[]`.
 
 Desde el emulador, la app llega al backend con `http://10.0.2.2:8080/`.
