@@ -47,7 +47,7 @@ fun HistorialServidorScreen(navController: NavController, viewModel: HistorialSe
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { TituloBarra("Historial en servidor", "Pruebas guardadas en el backend") },
+                title = { TituloBarra("Historial central", "Pruebas de todos los técnicos, desde el servidor") },
                 navigationIcon = {
                     IconButton(onClick = { navController.popBackStack() }) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Volver")

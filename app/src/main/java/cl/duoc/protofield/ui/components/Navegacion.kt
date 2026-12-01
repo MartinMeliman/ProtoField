@@ -83,7 +83,7 @@ fun MenuCuenta(navController: NavController, viewModel: CuentaViewModel = viewMo
         HorizontalDivider()
         // Retrofit: pantalla que lista lo que hay en el backend
         DropdownMenuItem(
-            text = { Text("Historial en servidor") },
+            text = { Text("Historial central") },
             leadingIcon = { Icon(Icons.Filled.Cloud, contentDescription = null) },
             onClick = {
                 abierto = false

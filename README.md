@@ -29,7 +29,7 @@ App Android para **Induztek Ingeniería SpA** (caso DSY1105): digitaliza el prot
 | 12 | Cambiar estado del equipo con motivo | Supervisor |
 | 13 | Catálogo de pruebas por tipo de equipo | Supervisor |
 | 14 | Nueva o editar prueba del catálogo | Supervisor |
-| 15 | Historial en servidor (pruebas guardadas en el backend, vía Retrofit) | Ambos |
+| 15 | Historial central (pruebas guardadas en el backend, vía Retrofit) | Ambos |
 
 **Requisitos de la pauta:**
 
@@ -93,7 +93,7 @@ Para el GPS en el emulador: *Extended controls → Location → Set location*.
 El historial de pruebas también se guarda en un backend Spring Boot con MySQL, en la carpeta [`protofield-backend`](protofield-backend/README.md). Hay que levantarlo antes de abrir la app.
 
 - La app guarda cada prueba en Room y después la manda al backend con Retrofit: **POST** al crearla, **PUT** al corregirla y **DELETE** al eliminarla.
-- La pantalla **Historial en servidor** (menú de la cuenta, arriba a la derecha) lista lo que tiene el backend con **GET**.
+- La pantalla **Historial central** (menú de la cuenta, arriba a la derecha) lista lo que tiene el backend con **GET**.
 - Si el backend no responde, la prueba igual queda en el teléfono y la app avisa.
 - Código: `data/remote/` (`RetrofitClient`, `PruebaApiService`, `PruebaDto`, `PruebaRemoteRepository`).
 - En el emulador la dirección es `http://10.0.2.2:8080/`. En un celular real hay que poner la IPv4 del computador en `RetrofitClient.BASE_URL`.
@@ -104,7 +104,7 @@ El historial de pruebas también se guarda en un backend Spring Boot con MySQL, 
 
 | Método | Endpoint | Uso en la app |
 | --- | --- | --- |
-| GET | `/api/pruebas` | Pantalla *Historial en servidor* |
+| GET | `/api/pruebas` | Pantalla *Historial central* |
 | GET | `/api/pruebas/{id}` | Consultar una prueba |
 | POST | `/api/pruebas` | Al guardar una prueba nueva |
 | PUT | `/api/pruebas/{id}` | Al corregir una prueba |
