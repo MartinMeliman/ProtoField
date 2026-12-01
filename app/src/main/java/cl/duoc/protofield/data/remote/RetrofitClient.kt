@@ -34,4 +34,18 @@ object RetrofitClient {
 
     // Retrofit implementa la interfaz PruebaApiService
     val pruebaApi: PruebaApiService by lazy { retrofit.create(PruebaApiService::class.java) }
+
+    // ---------- API EXTERNA (Open-Meteo) ----------
+    // Un Retrofit aparte, con su propia dirección, para que no se mezcle con nuestro backend.
+    private const val CLIMA_URL = "https://api.open-meteo.com/"
+
+    private val retrofitClima: Retrofit by lazy {
+        Retrofit.Builder()
+            .baseUrl(CLIMA_URL)
+            .client(http)
+            .addConverterFactory(GsonConverterFactory.create())
+            .build()
+    }
+
+    val climaApi: ClimaApiService by lazy { retrofitClima.create(ClimaApiService::class.java) }
 }

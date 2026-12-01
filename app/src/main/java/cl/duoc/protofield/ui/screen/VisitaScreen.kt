@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -18,6 +19,7 @@ import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Bolt
 import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.Cloud
 import androidx.compose.material.icons.filled.Description
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.QrCodeScanner
@@ -28,6 +30,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Checkbox
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -216,6 +219,23 @@ fun VisitaScreen(navController: NavController, visitaId: Long, viewModel: Visita
                         error = c.errores.humedad, icono = Icons.Filled.WaterDrop, teclado = KeyboardType.Decimal, sufijo = "%",
                         modifier = Modifier.weight(1f)
                     )
+                }
+                // API EXTERNA (Open-Meteo): llena temperatura y humedad con el clima actual de la comuna
+                OutlinedButton(
+                    onClick = viewModel::traerClima,
+                    enabled = !c.cargandoClima,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    if (c.cargandoClima) {
+                        CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
+                        Text("  Consultando el clima…")
+                    } else {
+                        Icon(Icons.Filled.Cloud, contentDescription = null)
+                        Text("  Traer clima actual de ${estado.detalle?.comuna.orEmpty()}")
+                    }
+                }
+                c.climaInfo?.let { info ->
+                    Text(info, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 Text("Instrumentos que vas a usar", style = MaterialTheme.typography.labelLarge)
                 Instrumentos.todos.forEach { instrumento ->

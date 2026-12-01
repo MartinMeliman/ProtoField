@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import cl.duoc.protofield.data.local.entity.EquipoEnVisita
 import cl.duoc.protofield.data.local.entity.VisitaDetalle
 import cl.duoc.protofield.data.local.storage.UserPreferences
+import cl.duoc.protofield.data.remote.ClimaRepository
 import cl.duoc.protofield.data.repository.ProtocoloRepository
 import cl.duoc.protofield.model.CondicionesErrores
 import cl.duoc.protofield.model.CondicionesUiState
@@ -42,6 +43,8 @@ class VisitaViewModel(application: Application) : AndroidViewModel(application) 
 
     private val repositorio = ProtocoloRepository.desde(application)
     private val preferencias = UserPreferences(application)
+    // API externa del clima (Open-Meteo), separada de Room y de nuestro backend
+    private val climaRepositorio = ClimaRepository()
 
     private val _estado = MutableStateFlow(value = VisitaUiState())
     val estado: StateFlow<VisitaUiState> = _estado
@@ -88,6 +91,35 @@ class VisitaViewModel(application: Application) : AndroidViewModel(application) 
 
     fun cerrarCondiciones() {
         _estado.update { it.copy(mostrarCondiciones = false) }
+    }
+
+    /**
+     * API EXTERNA: trae la temperatura y la humedad de ahora en la comuna de la instalación (Open-Meteo)
+     * y las pone en el formulario. El técnico las puede corregir si su instrumento marca otra cosa.
+     */
+    fun traerClima() {
+        val comuna = _estado.value.detalle?.comuna ?: return
+        _estado.update { it.copy(condiciones = it.condiciones.copy(cargandoClima = true, climaInfo = null)) }
+        viewModelScope.launch {
+            val clima = climaRepositorio.climaEn(comuna)
+            _estado.update {
+                val c = it.condiciones
+                if (clima == null) {
+                    it.copy(condiciones = c.copy(cargandoClima = false, climaInfo = "No se pudo obtener el clima. Ingrésalo a mano."))
+                } else {
+                    it.copy(
+                        condiciones = c.copy(
+                            temperatura = Reglas.formatearNumero(clima.temperatura),
+                            humedad = Reglas.formatearNumero(clima.humedad),
+                            errores = c.errores.copy(temperatura = null, humedad = null),
+                            cargandoClima = false,
+                            climaInfo = "Clima actual en ${clima.lugar}: ${Reglas.formatearNumero(clima.temperatura)} °C · " +
+                                    "${Reglas.formatearNumero(clima.humedad)} % (Open-Meteo)"
+                        )
+                    )
+                }
+            }
+        }
     }
 
     fun onTemperaturaChange(valor: String) {
