@@ -12,9 +12,11 @@ import retrofit2.HttpException
 import java.io.IOException
 
 /** Trae del backend (GET api/pruebas) todas las pruebas guardadas en el servidor. */
-class HistorialServidorViewModel : ViewModel() {
-
-    private val remoto = PruebaRemoteRepository()
+// El repositorio llega por el constructor (con valor por defecto) para que las pruebas unitarias
+// puedan pasarle uno simulado con MockK, sin necesitar el backend.
+class HistorialServidorViewModel(
+    private val remoto: PruebaRemoteRepository = PruebaRemoteRepository()
+) : ViewModel() {
 
     private val _estado = MutableStateFlow(HistorialServidorUiState())
     val estado: StateFlow<HistorialServidorUiState> = _estado
