@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
@@ -19,8 +21,27 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    // Firma del APK release con la llave .jks.
+    // Los datos están en keystore.properties (en la raíz del proyecto, junto al .jks).
+    // Si ese archivo no existe, el proyecto igual compila; solo que el release sale sin firmar.
+    val archivoFirma = rootProject.file("keystore.properties")
+    val datosFirma = Properties()
+    if (archivoFirma.exists()) archivoFirma.inputStream().use { datosFirma.load(it) }
+
+    signingConfigs {
+        if (archivoFirma.exists()) {
+            create("release") {
+                storeFile = rootProject.file(datosFirma.getProperty("storeFile"))
+                storePassword = datosFirma.getProperty("storePassword")
+                keyAlias = datosFirma.getProperty("keyAlias")
+                keyPassword = datosFirma.getProperty("keyPassword")
+            }
+        }
+    }
+
     buildTypes {
         release {
+            if (archivoFirma.exists()) signingConfig = signingConfigs.getByName("release")
             isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
@@ -50,6 +71,10 @@ dependencies {
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.compose.material3)
     testImplementation(libs.junit)
+    // MockK: simula el backend y la API externa en las pruebas unitarias
+    testImplementation("io.mockk:mockk:1.13.13")
+    // Corrutinas en pruebas (runTest y Dispatchers.setMain para los ViewModel)
+    testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.10.2")
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(platform(libs.androidx.compose.bom))
