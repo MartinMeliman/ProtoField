@@ -9,8 +9,6 @@ App Android para **Induztek Ingeniería SpA** (caso DSY1105): digitaliza el prot
 - Integrante A: Martín Meliman
 - Integrante B: Ignacio Lapierre
 
-**Planificación:** tablero de Trello con las tareas repartidas entre los dos integrantes → _(pegar aquí el enlace del tablero)_
-
 ## Funcionalidades (15 pantallas)
 
 | N° | Pantalla | Rol |
@@ -134,7 +132,7 @@ El historial de pruebas también se guarda en un backend Spring Boot con MySQL, 
 ## APK firmado y llave
 
 - Llave: `firma/protofield.jks` (alias `key0`).
-- Configuración de la firma: `app/build.gradle.kts` (`signingConfigs.release`), con los datos en `keystore.properties` (ver `keystore.properties.ejemplo`).
+- Configuración de la firma: `app/build.gradle.kts` (`signingConfigs.release`), con los datos en `keystore.properties` (ver `keystore.properties`).
 - APK release firmado: `firma/app-release.apk`.
 - Para generarlo: *Build → Generate Signed App Bundle or APK → APK → firma/protofield.jks → release*.
 
